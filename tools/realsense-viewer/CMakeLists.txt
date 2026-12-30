@@ -17,6 +17,13 @@ include_directories(${CMAKE_BINARY_DIR})
 
 include(../../common/CMakeLists.txt)
 
+# realsense2-gl already contains the bundled static GLFW implementation.  If
+# the viewer also links GLFW directly on macOS, Cocoa classes are loaded twice
+# and the Objective-C runtime reports duplicate-class failures.
+if(APPLE)
+    list(REMOVE_ITEM DEPENDENCIES glfw)
+endif()
+
 if(BUILD_GRAPHICAL_EXAMPLES)
     set(RS_VIEWER_CPP
     ${COMMON_SRC}

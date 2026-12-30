@@ -35,9 +35,11 @@ if(BUILD_EXAMPLES)
         endif()
         set(DEPENDENCIES ${DEPENDENCIES} realsense2-gl)
         add_subdirectory(data-collect)
-        if(NOT APPLE)
-            add_subdirectory(realsense-viewer)
-        endif()
+        # The upstream build excludes realsense-viewer on macOS because the
+        # application is not officially supported there.  Build it anyway for
+        # this local Apple Silicon setup; the SDK already uses the RSUSB backend
+        # on macOS and the other graphical tools share the same dependencies.
+        add_subdirectory(realsense-viewer)
         add_subdirectory(depth-quality)
         add_subdirectory(rosbag-inspector)
         add_subdirectory(benchmark)

@@ -49,6 +49,14 @@ namespace librealsense
             {
                 if (info.cls != RS2_USB_CLASS_VIDEO)
                     continue;
+#ifdef __APPLE__
+                // macOS 26 captures a composite USB device as a whole. Opening the
+                // D435i RGB function (MI 3) then prevents the already-open depth
+                // function (MI 0) from being used. Expose depth only as a practical
+                // Viewer workaround until Apple/libusb support interface capture.
+                if (info.mi != 0)
+                    continue;
+#endif
                 platform::uvc_device_info device_info;
                 device_info.id = info.id;
                 device_info.vid = info.vid;

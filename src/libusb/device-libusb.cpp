@@ -4,7 +4,6 @@
 #include "device-libusb.h"
 #include "types.h"
 
-
 namespace librealsense
 {
     namespace platform

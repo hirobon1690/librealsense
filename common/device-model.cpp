@@ -2064,7 +2064,15 @@ namespace rs2
                         return is_clicked;
                     };
 
-                    auto & visual_preset_opt_model = sub->options_metadata.at(RS2_OPTION_VISUAL_PRESET);
+                    // A sensor can report support for an option even when querying its
+                    // metadata failed (for example on macOS when only the depth UVC
+                    // interface is exposed).  In that case there is no UI model to
+                    // customize; draw_option() below already handles a missing entry.
+                    auto visual_preset_it = sub->options_metadata.find(RS2_OPTION_VISUAL_PRESET);
+                    if (visual_preset_it == sub->options_metadata.end())
+                        continue;
+
+                    auto & visual_preset_opt_model = visual_preset_it->second;
                     visual_preset_opt_model.custom_draw_method = draw_preset_combo_box;
                     
                     if (sub->draw_option(RS2_OPTION_VISUAL_PRESET, dev.is<playback>() || update_read_only_options, error_message, *viewer.not_model))
